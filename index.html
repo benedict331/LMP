@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lê Minh Phú | Sinh viên Y khoa Năm 5 & Mô phỏng Giáo dục Y khoa</title>
+    <meta name="description" content="Portfolio cá nhân của Lê Minh Phú - Sinh viên Y khoa Năm 5 (Y5) tại TP. Hồ Chí Minh. Thực hành lâm sàng và phát triển công cụ mô phỏng trực quan hóa y học.">
+    <style>
+        /* ==========================================================================
+           1. THIẾT LẬP BIẾN GIAO DIỆN (CLINICAL TECH & MODERN MEDICAL DESIGN TOKENS)
+           ========================================================================== */
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f1f5f9;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --accent-teal: #0d9488;
+            --accent-teal-hover: #0f766e;
+            --accent-teal-soft: rgba(13, 148, 136, 0.12);
+            --accent-cobalt: #2563eb;
+            --accent-cobalt-soft: rgba(37, 99, 235, 0.12);
+            --border-color: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 20px 35px -10px rgba(13, 148, 136, 0.14);
+            --grid-line: rgba(13, 148, 136, 0.06);
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0b1120;
+            --bg-secondary: #111827;
+            --bg-tertiary: #1e293b;
+            --bg-glass: rgba(11, 17, 32, 0.88);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-teal: #14b8a6;
+            --accent-teal-hover: #2dd4bf;
+            --accent-teal-soft: rgba(20, 184, 166, 0.16);
+            --accent-cobalt: #3b82f6;
+            --accent-cobalt-soft: rgba(59, 130, 246, 0.18);
+            --border-color: #1e293b;
+            --border-strong: #334155;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+            --shadow-lg: 0 20px 35px -10px rgba(20, 184, 166, 0.18);
+            --grid-line: rgba(20, 184, 166, 0.08);
+        }
+
+        /* ==========================================================================
+           2. RESET & BẢO VỆ BỐ CỤC CHỮ DÀN NGANG TUYỆT ĐỐI
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.65;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Đảm bảo mọi đoạn văn bản luôn dàn ngang tự nhiên, không bao giờ bị ép cột dọc */
+        p, h1, h2, h3, h4, span, li, label {
+            word-break: normal;
+            overflow-wrap: break-word;
+            white-space: normal;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1160px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.25rem;
+            padding-right: 1.25rem;
+        }
+
+        .medical-grid-bg {
+            background-size: 32px 32px;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+        }
+
+        .section {
+            padding: 5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            width: 100%;
+            max-width: 760px;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-teal);
+            margin-bottom: 0.65rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 0.85rem;
+        }
+
+        .section-subtitle {
+            width: 100%;
+            max-width: 65ch;
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================================================
+           3. THANH ĐIỀU HƯỚNG (STICKY NAVBAR)
+           ========================================================================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 4.25rem;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            flex-shrink: 0;
+        }
+
+        .brand-icon {
+            width: 2.35rem;
+            height: 2.35rem;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-cobalt));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+        }
+
+        .brand-text {
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+        }
+
+        .brand-badge {
+            color: var(--accent-teal);
+            font-family: var(--font-mono);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.5rem 0.85rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-teal);
+            background-color: var(--accent-teal-soft);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.55rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+        }
+
+        .mobile-toggle {
+            display: none;
+        }
+
+        .mobile-drawer {
+            display: none;
+            flex-direction: column;
+            gap: 0.35rem;
+            padding: 0.85rem 1.25rem 1.25rem;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mobile-drawer.open {
+            display: flex;
+        }
+
+        .mobile-drawer a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 600;
+            padding: 0.65rem 0.85rem;
+            border-radius: 8px;
+        }
+
+        .mobile-drawer a:hover {
+            background-color: var(--accent-teal-soft);
+            color: var(--accent-teal);
+        }
+
+        /* ==========================================================================
+           4. PHẦN HERO (GIỚI THIỆU CHÍNH)
+           ========================================================================== */
+        .hero {
+            padding: 5.5rem 0 5rem;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+            gap: 3rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-content {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.45rem 0.95rem;
+            border-radius: 999px;
+            background-color: var(--accent-teal-soft);
+            border: 1px solid rgba(13, 148, 136, 0.28);
+            color: var(--accent-teal);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 1.35rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-teal);
+            box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.2);
+        }
+
+        .hero-title {
+            font-size: clamp(2.35rem, 5vw, 3.6rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-teal) 75%, var(--accent-cobalt) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.15rem;
+            line-height: 1.4;
+        }
+
+        /* Đoạn văn giới thiệu chính: bảo đảm width 100%, max-width 65ch, dàn ngang tự nhiên */
+        .hero-bio {
+            display: block;
+            width: 100%;
+            max-width: 65ch;
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1.45rem;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-cobalt));
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px -4px rgba(13, 148, 136, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -4px rgba(13, 148, 136, 0.45);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1.45rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 1px solid var(--border-strong);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+            transform: translateY(-2px);
+        }
+
+        /* Thẻ tóm tắt chỉ số học thuật bên phải Hero */
+        .profile-card {
+            min-width: 0;
+            width: 100%;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .profile-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-bottom: 1.15rem;
+            margin-bottom: 1.15rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .profile-monogram {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-cobalt));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .profile-meta {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .profile-meta h2 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .profile-meta p {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .ecg-box {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.75rem 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .ecg-label {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-bottom: 0.35rem;
+        }
+
+        .ecg-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawEcg 3.5s linear infinite;
+        }
+
+        @keyframes drawEcg {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .stat-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-key {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .stat-val {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: right;
+        }
+
+        /* ==========================================================================
+           5. MÔ-ĐUN TƯƠNG TÁC ĐẶC BIỆT: EOM SIMULATOR
+           ========================================================================== */
+        .simulator-shell {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .simulator-topbar {
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-cobalt));
+            color: #ffffff;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .simulator-topbar span {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .simulator-body {
+            padding: 1.75rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .eyes-stage {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            min-width: 0;
+        }
+
+        .eyes-stage-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .eyes-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.15rem 0.75rem;
+        }
+
+        .eye-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .eye-unit + .eye-unit {
+            border-left: 1px solid var(--border-color);
+        }
+
+        .eye-title {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .eye-svg {
+            width: 100%;
+            max-width: 175px;
+            height: auto;
+            overflow: visible;
+        }
+
+        .pupil-mover {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .muscle-label {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            fill: var(--text-muted);
+            transition: all 0.25s ease;
+        }
+
+        .muscle-label.active-agonist {
+            fill: var(--accent-teal);
+            font-weight: 800;
+            font-size: 10px;
+        }
+
+        /* Bảng phân tích lâm sàng thời gian thực */
+        .clinical-readout {
+            margin-top: 1.15rem;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.1rem;
+        }
+
+        .readout-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.65rem;
+        }
+
+        .readout-row {
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+            background-color: var(--bg-tertiary);
+            font-size: 0.88rem;
+        }
+
+        .readout-row strong {
+            color: var(--accent-teal);
+            display: inline-block;
+            margin-right: 0.35rem;
+        }
+
+        .readout-palsy {
+            background-color: rgba(239, 68, 68, 0.08);
+            border-left: 3px solid #ef4444;
+        }
+
+        .readout-palsy strong {
+            color: #dc2626;
+        }
+
+        [data-theme="dark"] .readout-palsy strong {
+            color: #f87171;
+        }
+
+        /* Bảng điều khiển EOM bên phải */
+        .simulator-controls {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1.35rem;
+        }
+
+        .control-group-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.65rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .gaze-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.6rem;
+        }
+
+        .sim-btn {
+            padding: 0.68rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sim-btn:hover {
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+        }
+
+        .sim-btn.active {
+            background-color: var(--accent-teal-soft);
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+            box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.18);
+        }
+
+        .nerve-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.6rem;
+        }
+
+        .nerve-btn {
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+        }
+
+        .reset-btn {
+            width: 100%;
+            text-align: center;
+            background-color: var(--bg-secondary);
+            border-style: dashed;
+        }
+
+        /* ==========================================================================
+           6. HÀNH TRÌNH ĐÀO TẠO & THỰC HÀNH LÂM SÀNG (TIMELINE)
+           ========================================================================== */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid var(--border-strong);
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 860px;
+        }
+
+        .timeline-item {
+            position: relative;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem 1.75rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.55rem;
+            top: 1.65rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background-color: var(--accent-teal);
+            border: 3px solid var(--bg-primary);
+            box-shadow: 0 0 0 2px var(--accent-teal);
+        }
+
+        .timeline-dot.secondary {
+            background-color: var(--accent-cobalt);
+            box-shadow: 0 0 0 2px var(--accent-cobalt);
+        }
+
+        .timeline-dot.muted {
+            background-color: var(--text-muted);
+            box-shadow: 0 0 0 2px var(--text-muted);
+        }
+
+        .timeline-badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            background-color: var(--accent-teal-soft);
+            color: var(--accent-teal);
+            margin-bottom: 0.6rem;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            width: 100%;
+            max-width: 65ch;
+            font-size: 0.96rem;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================================================
+           7. DỰ ÁN & HOẠT ĐỘNG NGHIÊN CỨU
+           ========================================================================== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        .project-card {
+            min-width: 0;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-teal);
+            box-shadow: var(--shadow-md);
+        }
+
+        .project-num {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent-cobalt);
+            margin-bottom: 0.65rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.12rem;
+            font-weight: 800;
+            line-height: 1.35;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .project-card p {
+            width: 100%;
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 0.73rem;
+            font-weight: 600;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            background-color: var(--bg-tertiary);
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================================================
+           8. LIÊN HỆ & CHÂN TRANG (CONTACT & FOOTER)
+           ========================================================================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .contact-info-box {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .info-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.15rem 1.25rem;
+        }
+
+        .info-card-label {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-card-value {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .info-card-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        .contact-form {
+            min-width: 0;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            min-width: 0;
+        }
+
+        .form-group label {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 0.95rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.92rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 0 3px var(--accent-teal-soft);
+        }
+
+        .form-feedback {
+            display: none;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            background-color: var(--accent-teal-soft);
+            border: 1px solid var(--accent-teal);
+            color: var(--accent-teal);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-feedback.visible {
+            display: block;
+        }
+
+        .footer {
+            background-color: var(--bg-secondary);
+            padding: 2.25rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .footer strong {
+            color: var(--text-primary);
+        }
+
+        /* ==========================================================================
+           9. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+           ========================================================================== */
+        @media (max-width: 960px) {
+            .hero-grid,
+            .simulator-body,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: inline-flex;
+            }
+
+            .hero {
+                padding: 3.75rem 0 3.5rem;
+            }
+
+            .section {
+                padding: 3.75rem 0;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .gaze-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nerve-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         1. THANH ĐIỀU HƯỚNG (STICKY NAVBAR)
+         ====================================================================== -->
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="#" class="brand">
+                <div class="brand-icon">LMP</div>
+                <span class="brand-text">LÊ MINH PHÚ <span class="brand-badge">| Y5</span></span>
+            </a>
+
+            <nav class="nav-links" aria-label="Điều hướng chính">
+                <a href="#gioi-thieu">Giới thiệu</a>
+                <a href="#mo-phong-eom">Mô phỏng EOM</a>
+                <a href="#lam-sang">Kinh nghiệm Lâm sàng</a>
+                <a href="#du-an">Nghiên cứu & Dự án</a>
+                <a href="#lien-he">Liên hệ</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" id="theme-toggle" class="icon-btn" aria-label="Chuyển đổi giao diện Sáng và Tối">
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-label">Tối</span>
+                </button>
+                <button type="button" id="mobile-menu-btn" class="icon-btn mobile-toggle" aria-label="Mở menu">
+                    ☰ Menu
+                </button>
+            </div>
+        </div>
+
+        <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menu di động">
+            <a href="#gioi-thieu" class="mobile-link">Giới thiệu</a>
+            <a href="#mo-phong-eom" class="mobile-link">Mô phỏng EOM</a>
+            <a href="#lam-sang" class="mobile-link">Kinh nghiệm Lâm sàng</a>
+            <a href="#du-an" class="mobile-link">Nghiên cứu & Dự án</a>
+            <a href="#lien-he" class="mobile-link">Liên hệ</a>
+        </nav>
+    </header>
+
+    <!-- ======================================================================
+         2. PHẦN HERO (GIỚI THIỆU CHÍNH)
+         ====================================================================== -->
+    <section id="gioi-thieu" class="hero medical-grid-bg">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    <span>SINH VIÊN Y KHOA NĂM 5 (Y5) • TP. HỒ CHÍ MINH</span>
+                </div>
+
+                <h1 class="hero-title">Lê Minh Phú</h1>
+                <p class="hero-subtitle">Thực hành Lâm sàng &amp; Phát triển Công cụ Mô phỏng Giáo dục Y khoa</p>
+
+                <p class="hero-bio">
+                    Hiện đang tham gia các đợt luân khoa thực hành lâm sàng tại các bệnh viện ở TP. Hồ Chí Minh. Tôi đam mê kết hợp tư duy y học chứng cứ với các công cụ mô phỏng kỹ thuật số và trực quan hóa trên nền tảng web nhằm đơn giản hóa các hệ thống giải phẫu và cơ chế sinh lý phức tạp cho sinh viên y khoa.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#mo-phong-eom" class="btn-primary">Trải nghiệm EOM Simulator</a>
+                    <a href="#lam-sang" class="btn-secondary">Xem Hồ sơ Lâm sàng</a>
+                </div>
+            </div>
+
+            <aside class="profile-card" aria-label="Tóm tắt hồ sơ học thuật">
+                <div class="profile-card-header">
+                    <div class="profile-monogram">Y5</div>
+                    <div class="profile-meta">
+                        <h2>Hồ sơ Y khoa &amp; Mô phỏng Số</h2>
+                        <p>CLINICAL TECH // HCMC MEDICAL TRACK</p>
+                    </div>
+                </div>
+
+                <div class="ecg-box">
+                    <div class="ecg-label">
+                        <span>SINUS RHYTHM • EVIDENCE-BASED</span>
+                        <span>75 BPM</span>
+                    </div>
+                    <svg width="100%" height="44" viewBox="0 0 360 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path class="ecg-line" d="M0 24 H55 L64 16 L73 24 H95 L102 30 L110 5 L119 39 L126 24 H150 L162 14 L174 24 H235 L244 16 L253 24 H275 L282 30 L290 5 L299 39 L306 24 H330 L342 14 L354 24 H360"
+                              stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div class="stat-list">
+                    <div class="stat-item">
+                        <span class="stat-key">Bậc học hiện tại</span>
+                        <span class="stat-val">Y5 Đa khoa</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-key">Trọng tâm</span>
+                        <span class="stat-val">Lâm sàng &amp; EdTech Y khoa</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-key">Địa điểm</span>
+                        <span class="stat-val">TP. Hồ Chí Minh</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         3. MÔ-ĐUN TƯƠNG TÁC ĐẶC BIỆT: EOM SIMULATOR
+         ====================================================================== -->
+    <section id="mo-phong-eom" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">01 // MÔ-ĐUN TƯƠNG TÁC LÂM SÀNG</div>
+                <h2 class="section-title">Mô phỏng Vận nhãn &amp; Thần kinh Chi phối Cơ Vận nhãn (EOM Simulator)</h2>
+                <p class="section-subtitle">
+                    Chọn một trong 6 hướng nhìn lâm sàng hoặc dây thần kinh sọ (CN III, CN IV, CN VI) để quan sát chuyển động đồng vận hai mắt, cơ chủ vận và dấu hiệu liệt thần kinh tương ứng.
+                </p>
+            </div>
+
+            <div class="simulator-shell">
+                <div class="simulator-topbar">
+                    <span>INTERACTIVE NEURO-OPHTHALMOLOGY SIMULATOR</span>
+                    <span>QUY TẮC CHI PHỐI: (LR6 SO4)3</span>
+                </div>
+
+                <div class="simulator-body">
+                    <!-- CỘT TRÁI: ĐỒ HỌA SVG HAI MẮT + BẢNG PHÂN TÍCH THỜI GIAN THỰC -->
+                    <div class="eyes-stage">
+                        <div class="eyes-stage-header">
+                            <span>GÓC NHÌN NGƯỜI KHÁM (ĐỐI DIỆN BỆNH NHÂN)</span>
+                            <span id="gaze-code-badge">PRIMARY</span>
+                        </div>
+
+                        <div class="eyes-pair">
+                            <!-- Mắt Phải Bệnh Nhân (OD - nằm bên trái màn hình người khám) -->
+                            <div class="eye-unit">
+                                <span class="eye-title">MẮT PHẢI (OD)</span>
+                                <svg class="eye-svg" viewBox="0 0 170 116" xmlns="http://www.w3.org/2000/svg">
+                                    <text id="od-sr" x="85" y="12" text-anchor="middle" class="muscle-label">SR (III)</text>
+                                    <text id="od-ir" x="85" y="111" text-anchor="middle" class="muscle-label">IR (III)</text>
+                                    <text id="od-lr" x="14" y="61" text-anchor="middle" class="muscle-label">LR (VI)</text>
+                                    <text id="od-mr" x="156" y="61" text-anchor="middle" class="muscle-label">MR (III)</text>
+                                    <text id="od-io" x="144" y="20" text-anchor="middle" class="muscle-label">IO (III)</text>
+                                    <text id="od-so" x="144" y="102" text-anchor="middle" class="muscle-label">SO (IV)</text>
+
+                                    <path d="M30 58 Q85 18 140 58 Q85 98 30 58 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+                                    <g id="od-pupil" class="pupil-mover">
+                                        <circle cx="85" cy="58" r="18" fill="#0d9488" fill-opacity="0.88" stroke="#0f766e" stroke-width="1.5"/>
+                                        <circle cx="85" cy="58" r="8.5" fill="#0f172a"/>
+                                        <circle cx="90" cy="53" r="2.6" fill="#ffffff"/>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <!-- Mắt Trái Bệnh Nhân (OS - nằm bên phải màn hình người khám) -->
+                            <div class="eye-unit">
+                                <span class="eye-title">MẮT TRÁI (OS)</span>
+                                <svg class="eye-svg" viewBox="0 0 170 116" xmlns="http://www.w3.org/2000/svg">
+                                    <text id="os-sr" x="85" y="12" text-anchor="middle" class="muscle-label">SR (III)</text>
+                                    <text id="os-ir" x="85" y="111" text-anchor="middle" class="muscle-label">IR (III)</text>
+                                    <text id="os-mr" x="14" y="61" text-anchor="middle" class="muscle-label">MR (III)</text>
+                                    <text id="os-lr" x="156" y="61" text-anchor="middle" class="muscle-label">LR (VI)</text>
+                                    <text id="os-io" x="26" y="20" text-anchor="middle" class="muscle-label">IO (III)</text>
+                                    <text id="os-so" x="26" y="102" text-anchor="middle" class="muscle-label">SO (IV)</text>
+
+                                    <path d="M30 58 Q85 18 140 58 Q85 98 30 58 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+                                    <g id="os-pupil" class="pupil-mover">
+                                        <circle cx="85" cy="58" r="18" fill="#2563eb" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5"/>
+                                        <circle cx="85" cy="58" r="8.5" fill="#0f172a"/>
+                                        <circle cx="90" cy="53" r="2.6" fill="#ffffff"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Bảng phân tích lâm sàng theo thời gian thực -->
+                        <div class="clinical-readout" aria-live="polite">
+                            <div class="readout-grid">
+                                <div class="readout-row">
+                                    <strong>Hướng nhìn:</strong>
+                                    <span id="out-gaze">Vị trí nguyên phát (Nhìn thẳng)</span>
+                                </div>
+                                <div class="readout-row">
+                                    <strong>Cơ chủ vận (Mắt phải / Mắt trái):</strong>
+                                    <span id="out-muscles">Cân bằng trương lực 6 cặp cơ ngoại nhãn (OD &amp; OS)</span>
+                                </div>
+                                <div class="readout-row">
+                                    <strong>Dây thần kinh chi phối:</strong>
+                                    <span id="out-nerve">CN III (Vận nhãn), CN IV (Ròng rọc), CN VI (Vận nhãn ngoài)</span>
+                                </div>
+                                <div class="readout-row readout-palsy">
+                                    <strong>Dấu hiệu lâm sàng khi liệt:</strong>
+                                    <span id="out-palsy">Không ghi nhận lệch trục nhãn cầu ở tư thế nghỉ sinh lý.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CỘT PHẢI: BẢNG ĐIỀU KHIỂN HƯỚNG NHÌN & DÂY THẦN KINH -->
+                    <div class="simulator-controls">
+                        <div>
+                            <div class="control-group-title">1. Chọn 6 hướng nhìn lâm sàng (Cardinal Positions)</div>
+                            <div class="gaze-grid">
+                                <button type="button" class="sim-btn gaze-btn" data-mode="up-right">↖ Nhìn lên trên - phải (BN)</button>
+                                <button type="button" class="sim-btn gaze-btn" data-mode="up-left">↗ Nhìn lên trên - trái (BN)</button>
+                                <button type="button" class="sim-btn gaze-btn" data-mode="right">← Nhìn sang phải (BN)</button>
+                                <button type="button" class="sim-btn gaze-btn" data-mode="left">→ Nhìn sang trái (BN)</button>
+                                <button type="button" class="sim-btn gaze-btn" data-mode="down-right">↙ Nhìn xuống dưới - phải (BN)</button>
+                                <button type="button" class="sim-btn gaze-btn" data-mode="down-left">↘ Nhìn xuống dưới - trái (BN)</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="control-group-title">2. Khảo sát theo Dây thần kinh sọ</div>
+                            <div class="nerve-grid">
+                                <button type="button" class="sim-btn nerve-btn" data-mode="cn3">CN III (Vận nhãn)</button>
+                                <button type="button" class="sim-btn nerve-btn" data-mode="cn4">CN IV (Ròng rọc)</button>
+                                <button type="button" class="sim-btn nerve-btn" data-mode="cn6">CN VI (Vận nhãn ngoài)</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <button type="button" class="sim-btn reset-btn active" id="reset-eom-btn" data-mode="primary">
+                                ⟲ Chế độ nghỉ (Vị trí nguyên phát)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         4. HÀNH TRÌNH ĐÀO TẠO & THỰC HÀNH LÂM SÀNG (TIMELINE)
+         ====================================================================== -->
+    <section id="lam-sang" class="section medical-grid-bg">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">02 // HÀNH TRÌNH HỌC THUẬT &amp; BỆNH VIỆN</div>
+                <h2 class="section-title">Đào tạo Y khoa &amp; Thực hành Lâm sàng</h2>
+                <p class="section-subtitle">
+                    Tiến trình tích lũy kiến thức y học nền tảng và rèn luyện kỹ năng lâm sàng tại các bệnh viện ở TP. Hồ Chí Minh.
+                </p>
+            </div>
+
+            <div class="timeline">
+                <article class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <span class="timeline-badge">GIAI ĐOẠN Y5 (HIỆN TẠI)</span>
+                    <h3>Thực hành Lâm sàng Nâng cao tại TP. Hồ Chí Minh</h3>
+                    <p>
+                        Thực hành lâm sàng nâng cao tại các bệnh viện đa khoa &amp; chuyên khoa tuyến cuối tại TP. Hồ Chí Minh; rèn luyện tiếp cận chẩn đoán, biện luận lâm sàng và xử trí bệnh nhân nội - ngoại - sản - nhi.
+                    </p>
+                </article>
+
+                <article class="timeline-item">
+                    <span class="timeline-dot secondary"></span>
+                    <span class="timeline-badge">GIAI ĐOẠN Y4</span>
+                    <h3>Nền tảng Lâm sàng Cơ bản &amp; Số hóa Bài giảng</h3>
+                    <p>
+                        Hoàn thành nền tảng thực hành lâm sàng cơ bản, kỹ năng hỏi bệnh, khám thực thể toàn diện và phát triển ý tưởng số hóa bài giảng giải phẫu - sinh lý.
+                    </p>
+                </article>
+
+                <article class="timeline-item">
+                    <span class="timeline-dot muted"></span>
+                    <span class="timeline-badge">GIAI ĐOẠN Y1 – Y3</span>
+                    <h3>Khối Kiến thức Y học Cơ sở &amp; Tư duy Hệ thống</h3>
+                    <p>
+                        Hoàn thành khối kiến thức y học cơ sở (Giải phẫu, Sinh lý, Hóa sinh, Giải phẫu bệnh, Dược lý) với định hướng ứng dụng tư duy hệ thống.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         5. DỰ ÁN & HOẠT ĐỘNG NGHIÊN CỨU
+         ====================================================================== -->
+    <section id="du-an" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">03 // ĐỔI MỚI GIÁO DỤC &amp; NGHIÊN CỨU</div>
+                <h2 class="section-title">Dự án &amp; Hoạt động Nghiên cứu</h2>
+                <p class="section-subtitle">
+                    Các sản phẩm thiết kế mô phỏng giáo dục y khoa cùng những hoạt động phân tích, khảo sát học thuật liên ngành.
+                </p>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div>
+                        <div class="project-num">DỰ ÁN 01 // MEDICAL EDTECH</div>
+                        <h3>Hệ thống Mô phỏng Vận nhãn &amp; Chi phối Thần kinh (EOM Simulator)</h3>
+                        <p>
+                            Thiết kế yêu cầu chức năng và giao diện trực quan hóa 6 cơ vận nhãn và 3 dây thần kinh sọ (CN III, IV, VI) hỗ trợ học lâm sàng Thần kinh &amp; Nhãn khoa.
+                        </p>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">Thần kinh - Nhãn khoa</span>
+                        <span class="tag">Interactive SVG</span>
+                        <span class="tag">Functional Spec</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div>
+                        <div class="project-num">DỰ ÁN 02 // PHÂN TÍCH HỆ THỐNG</div>
+                        <h3>Nghiên cứu &amp; Phân tích Khung Phát triển Kinh tế - Xã hội TP. Hồ Chí Minh</h3>
+                        <p>
+                            Hoàn thành các chuyên đề phân tích cấu trúc về chính sách phát triển đô thị, y tế công cộng và quản trị xã hội tại TP. Hồ Chí Minh.
+                        </p>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">Y tế Công cộng</span>
+                        <span class="tag">Chính sách Đô thị</span>
+                        <span class="tag">TP. Hồ Chí Minh</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div>
+                        <div class="project-num">DỰ ÁN 03 // KHẢO SÁT HỌC THUẬT</div>
+                        <h3>Khảo sát Trách nhiệm Xã hội Doanh nghiệp (CSR) &amp; Môi trường Làm việc</h3>
+                        <p>
+                            Tham gia đóng góp dữ liệu cho nghiên cứu học thuật phối hợp cùng nhóm nghiên cứu tại Đại học Tôn Đức Thắng.
+                        </p>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">Nghiên cứu Khoa học</span>
+                        <span class="tag">Thu thập Dữ liệu</span>
+                        <span class="tag">ĐH Tôn Đức Thắng</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         6. LIÊN HỆ & CHÂN TRANG (CONTACT & FOOTER)
+         ====================================================================== -->
+    <section id="lien-he" class="section medical-grid-bg">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">04 // KẾT NỐI HỌC THUẬT &amp; HỢP TÁC</div>
+                <h2 class="section-title">Liên hệ</h2>
+                <p class="section-subtitle">
+                    Sẵn sàng trao đổi về học thuật lâm sàng, nghiên cứu khoa học và phát triển công cụ trực quan hóa giáo dục y khoa.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info-box">
+                    <div class="info-card">
+                        <div class="info-card-label">Khu vực hoạt động</div>
+                        <div class="info-card-value">TP. Hồ Chí Minh, Việt Nam</div>
+                        <div class="info-card-note">Thực hành lâm sàng Y5 &amp; Dự án Giáo dục Y khoa Số</div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-card-label">Email liên hệ cá nhân</div>
+                        <!-- BẠN CÓ THỂ THAY ĐỔI ĐỊA CHỈ EMAIL CÁ NHÂN TẠI ĐÂY -->
+                        <div class="info-card-value" id="display-email">leminhphu.y5@example.com</div>
+                        <div class="info-card-note">Ghi chú: Bạn có thể chỉnh sửa trực tiếp email và đường dẫn hồ sơ cá nhân trong mã nguồn index.html.</div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-card-label">Liên kết học thuật &amp; Mạng lưới</div>
+                        <!-- BẠN CÓ THỂ THAY ĐỔI LINKEDIN / RESEARCHGATE / GITHUB CỦA BẠN TẠI ĐÂY -->
+                        <div class="info-card-value">LinkedIn • ResearchGate • GitHub</div>
+                        <div class="info-card-note">Cập nhật URL hồ sơ cá nhân của bạn khi chia sẻ công khai.</div>
+                    </div>
+                </div>
+
+                <form id="contact-form" class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact-name">Họ và tên *</label>
+                            <input type="text" id="contact-name" class="form-control" required placeholder="Nhập họ và tên của bạn">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email *</label>
+                            <input type="email" id="contact-email" class="form-control" required placeholder="email@domain.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-subject">Chủ đề trao đổi</label>
+                        <select id="contact-subject" class="form-control">
+                            <option value="edtech">Hợp tác Mô phỏng &amp; Giáo dục Y khoa Số</option>
+                            <option value="clinical">Trao đổi Học thuật &amp; Lâm sàng Y khoa</option>
+                            <option value="research">Nghiên cứu &amp; Khảo sát Khoa học</option>
+                            <option value="other">Liên hệ khác</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-message">Nội dung tin nhắn *</label>
+                        <textarea id="contact-message" rows="4" class="form-control" required placeholder="Nhập nội dung lời nhắn gửi đến Lê Minh Phú..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Gửi tin nhắn</button>
+
+                    <div id="form-feedback" class="form-feedback" role="status"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 <strong>Lê Minh Phú</strong> — Sinh viên Y khoa Năm 5 (Y5). All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         VANILLA JAVASCRIPT (TỰ CHỨA 100%, KHÔNG PHỤ THUỘC THƯ VIỆN NGOÀI)
+         ====================================================================== -->
+    <script>
+        (function () {
+            // 1. CHUYỂN ĐỔI GIAO DIỆN SÁNG (LIGHT) / TỐI (DARK)
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeLabel = document.getElementById('theme-label');
+
+            function applyTheme(theme) {
+                htmlEl.setAttribute('data-theme', theme);
+                if (theme === 'dark') {
+                    themeIcon.textContent = '☀️';
+                    themeLabel.textContent = 'Sáng';
+                } else {
+                    themeIcon.textContent = '🌙';
+                    themeLabel.textContent = 'Tối';
+                }
+                try {
+                    localStorage.setItem('lmp-portfolio-theme', theme);
+                } catch (e) {}
+            }
+
+            let savedTheme = 'light';
+            try {
+                savedTheme = localStorage.getItem('lmp-portfolio-theme') || 'light';
+            } catch (e) {}
+            applyTheme(savedTheme);
+
+            themeToggleBtn.addEventListener('click', function () {
+                const current = htmlEl.getAttribute('data-theme');
+                applyTheme(current === 'dark' ? 'light' : 'dark');
+            });
+
+            // 2. MENU DI ĐỘNG (MOBILE DRAWER)
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', function () {
+                mobileDrawer.classList.toggle('open');
+            });
+
+            mobileLinks.forEach(function (link) {
+                link.addEventListener('click', function () {
+                    mobileDrawer.classList.remove('open');
+                });
+            });
+
+            // 3. MÔ-ĐUN TƯƠNG TÁC EOM SIMULATOR
+            const odPupil = document.getElementById('od-pupil');
+            const osPupil = document.getElementById('os-pupil');
+            const gazeCodeBadge = document.getElementById('gaze-code-badge');
+            const outGaze = document.getElementById('out-gaze');
+            const outMuscles = document.getElementById('out-muscles');
+            const outNerve = document.getElementById('out-nerve');
+            const outPalsy = document.getElementById('out-palsy');
+            const simButtons = document.querySelectorAll('.sim-btn');
+
+            const allMuscleIds = [
+                'od-sr', 'od-ir', 'od-lr', 'od-mr', 'od-io', 'od-so',
+                'os-sr', 'os-ir', 'os-lr', 'os-mr', 'os-io', 'os-so'
+            ];
+
+            const eomStates = {
+                'primary': {
+                    badge: 'PRIMARY',
+                    odMove: 'translate(0px, 0px)',
+                    osMove: 'translate(0px, 0px)',
+                    activeMuscles: [],
+                    gaze: 'Vị trí nguyên phát (Nhìn thẳng)',
+                    muscles: 'Cân bằng trương lực 6 cặp cơ ngoại nhãn (OD & OS)',
+                    nerve: 'CN III (Vận nhãn), CN IV (Ròng rọc), CN VI (Vận nhãn ngoài)',
+                    palsy: 'Không ghi nhận lệch trục nhãn cầu ở tư thế nghỉ sinh lý.'
+                },
+                'right': {
+                    badge: 'DEXTROVERSION',
+                    odMove: 'translate(-16px, 0px)',
+                    osMove: 'translate(-16px, 0px)',
+                    activeMuscles: ['od-lr', 'os-mr'],
+                    gaze: 'Nhìn sang phải bệnh nhân (Dextroversion)',
+                    muscles: 'Mắt phải: Cơ thẳng ngoài (LR) | Mắt trái: Cơ thẳng trong (MR)',
+                    nerve: 'CN VI phải (chi phối LR phải) & CN III trái (chi phối MR trái)',
+                    palsy: 'Liệt CN VI phải: Mắt phải không liếc ra ngoài được, gây lác trong và nhìn đôi ngang khi nhìn sang phải.'
+                },
+                'left': {
+                    badge: 'LEVOVERSION',
+                    odMove: 'translate(16px, 0px)',
+                    osMove: 'translate(16px, 0px)',
+                    activeMuscles: ['od-mr', 'os-lr'],
+                    gaze: 'Nhìn sang trái bệnh nhân (Levoversion)',
+                    muscles: 'Mắt phải: Cơ thẳng trong (MR) | Mắt trái: Cơ thẳng ngoài (LR)',
+                    nerve: 'CN III phải (chi phối MR phải) & CN VI trái (chi phối LR trái)',
+                    palsy: 'Liệt CN VI trái: Mắt trái hạn chế liếc ngoài, gây lác trong và song thị ngang tăng khi nhìn sang trái.'
+                },
+                'up-right': {
+                    badge: 'DEXTROELEVATION',
+                    odMove: 'translate(-13px, -11px)',
+                    osMove: 'translate(-13px, -11px)',
+                    activeMuscles: ['od-sr', 'os-io'],
+                    gaze: 'Nhìn lên trên - phải bệnh nhân (Dextroelevation)',
+                    muscles: 'Mắt phải: Cơ thẳng trên (SR) | Mắt trái: Cơ chéo dưới (IO)',
+                    nerve: 'CN III phải (nhánh trên → SR) & CN III trái (nhánh dưới → IO)',
+                    palsy: 'Tổn thương CN III hoặc cơ thẳng trên phải / cơ chéo dưới trái gây hạn chế đưa nhãn cầu lên trên theo trục này.'
+                },
+                'down-right': {
+                    badge: 'DEXTRODEPRESSION',
+                    odMove: 'translate(-13px, 11px)',
+                    osMove: 'translate(-13px, 11px)',
+                    activeMuscles: ['od-ir', 'os-so'],
+                    gaze: 'Nhìn xuống dưới - phải bệnh nhân (Dextrodepression)',
+                    muscles: 'Mắt phải: Cơ thẳng dưới (IR) | Mắt trái: Cơ chéo trên (SO)',
+                    nerve: 'CN III phải (chi phối IR) & CN IV trái (chi phối SO)',
+                    palsy: 'Liệt CN IV trái: Mắt trái không hạ xuống được khi đang khép, bệnh nhân nhìn đôi đứng/xoáy khi bước xuống cầu thang.'
+                },
+                'up-left': {
+                    badge: 'LEVOELEVATION',
+                    odMove: 'translate(13px, -11px)',
+                    osMove: 'translate(13px, -11px)',
+                    activeMuscles: ['od-io', 'os-sr'],
+                    gaze: 'Nhìn lên trên - trái bệnh nhân (Levoelevation)',
+                    muscles: 'Mắt phải: Cơ chéo dưới (IO) | Mắt trái: Cơ thẳng trên (SR)',
+                    nerve: 'CN III phải (chi phối IO) & CN III trái (chi phối SR)',
+                    palsy: 'Tổn thương CN III trái hoặc cơ thẳng trên trái làm mắt trái không nâng lên được khi nhìn chếch lên trái.'
+                },
+                'down-left': {
+                    badge: 'LEVODEPRESSION',
+                    odMove: 'translate(13px, 11px)',
+                    osMove: 'translate(13px, 11px)',
+                    activeMuscles: ['od-so', 'os-ir'],
+                    gaze: 'Nhìn xuống dưới - trái bệnh nhân (Levodepression)',
+                    muscles: 'Mắt phải: Cơ chéo trên (SO) | Mắt trái: Cơ thẳng dưới (IR)',
+                    nerve: 'CN IV phải (chi phối SO) & CN III trái (chi phối IR)',
+                    palsy: 'Liệt CN IV phải: Mắt phải lệch cao (hypertropia), bệnh nhân thường nghiêng đầu sang trái để bù trừ song thị.'
+                },
+                'cn3': {
+                    badge: 'CRANIAL NERVE III',
+                    odMove: 'translate(10px, -8px)',
+                    osMove: 'translate(-10px, -8px)',
+                    activeMuscles: ['od-sr', 'od-ir', 'od-mr', 'od-io', 'os-sr', 'os-ir', 'os-mr', 'os-io'],
+                    gaze: 'Khảo sát nhóm cơ do Dây thần kinh Vận nhãn (CN III) chi phối',
+                    muscles: 'Thẳng trên (SR), Thẳng dưới (IR), Thẳng trong (MR), Chéo dưới (IO) hai bên',
+                    nerve: 'CN III (Oculomotor Nerve) + Cơ nâng mi trên & cơ thắt đồng tử',
+                    palsy: 'Liệt CN III hoàn toàn: Sụp mi nặng, nhãn cầu lệch "xuống dưới và ra ngoài" (do CN IV và CN VI còn nguyên vẹn), kèm giãn đồng tử.'
+                },
+                'cn4': {
+                    badge: 'CRANIAL NERVE IV',
+                    odMove: 'translate(9px, 11px)',
+                    osMove: 'translate(-9px, 11px)',
+                    activeMuscles: ['od-so', 'os-so'],
+                    gaze: 'Khảo sát cơ do Dây thần kinh Ròng rọc (CN IV) chi phối',
+                    muscles: 'Cơ chéo trên (SO - Superior Oblique) ở Mắt phải & Mắt trái',
+                    nerve: 'CN IV (Trochlear Nerve) — dây thần kinh sọ duy nhất thoát ra ở mặt lưng thân não',
+                    palsy: 'Liệt CN IV: Nhìn đôi đứng tăng khi nhìn xuống và vào trong (đọc sách, đi cầu thang); nghiệm pháp Bielschowsky dương tính.'
+                },
+                'cn6': {
+                    badge: 'CRANIAL NERVE VI',
+                    odMove: 'translate(-16px, 0px)',
+                    osMove: 'translate(16px, 0px)',
+                    activeMuscles: ['od-lr', 'os-lr'],
+                    gaze: 'Khảo sát cơ do Dây thần kinh Vận nhãn ngoài (CN VI) chi phối',
+                    muscles: 'Cơ thẳng ngoài (LR - Lateral Rectus) ở Mắt phải & Mắt trái',
+                    nerve: 'CN VI (Abducens Nerve)',
+                    palsy: 'Liệt CN VI: Mất động tác liếc ngoài (abduction), mắt bị kéo lệch vào trong do ưu thế của cơ thẳng trong (CN III).'
+                }
+            };
+
+            function setEomState(modeKey) {
+                const state = eomStates[modeKey];
+                if (!state) return;
+
+                simButtons.forEach(function (btn) {
+                    btn.classList.toggle('active', btn.getAttribute('data-mode') === modeKey);
+                });
+
+                allMuscleIds.forEach(function (id) {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        if (state.activeMuscles.indexOf(id) !== -1) {
+                            el.classList.add('active-agonist');
+                        } else {
+                            el.classList.remove('active-agonist');
+                        }
+                    }
+                });
+
+                odPupil.style.transform = state.odMove;
+                osPupil.style.transform = state.osMove;
+                gazeCodeBadge.textContent = state.badge;
+                outGaze.textContent = state.gaze;
+                outMuscles.textContent = state.muscles;
+                outNerve.textContent = state.nerve;
+                outPalsy.textContent = state.palsy;
+            }
+
+            simButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    setEomState(btn.getAttribute('data-mode'));
+                });
+            });
+
+            // 4. XỬ LÝ FORM LIÊN HỆ TƯƠNG TÁC
+            const contactForm = document.getElementById('contact-form');
+            const formFeedback = document.getElementById('form-feedback');
+
+            contactForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+                const senderName = document.getElementById('contact-name').value.trim();
+                if (!senderName) return;
+
+                formFeedback.textContent = 'Cảm ơn ' + senderName + '! Tin nhắn của bạn đã được ghi nhận thành công. Lê Minh Phú sẽ phản hồi sớm nhất.';
+                formFeedback.classList.add('visible');
+                contactForm.reset();
+            });
+        })();
+    </script>
+</body>
+</html>
